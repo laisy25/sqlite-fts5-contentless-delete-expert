@@ -1,0 +1,230 @@
+{
+  "started_at": "2026-12-29T20:44:09Z",
+  "network_interfaces": [
+    "lo"
+  ],
+  "build": {
+    "returncode": 0,
+    "failed_step": null,
+    "seconds": 40.3,
+    "warnings": 1,
+    "log_tail": "=== sqlite3 ===\n/app/sqlite/sqlite3.c: In function ‘jsonParseValue’:\n/app/sqlite/sqlite3.c:201197:7: warning: this statement may fall through [-Wimplicit-fallthrough=]\n201197 |     if( strncmp(z+i,\"null\",4)==0 && !sqlite3Isalnum(z[i+4]) ){\n       |       ^\n/app/sqlite/sqlite3.c:201203:3: note: here\n201203 |   default: {\n       |   ^~~~~~~\n=== shell ===\n=== link ===\n",
+    "baseline_warnings": 1
+  },
+  "changed_files": [],
+  "new_test_files": [],
+  "forbidden_changes": [],
+  "correctness": {
+    "cases": {
+      "opt_basic": {
+        "ok": false,
+        "points": 2,
+        "blocking": true,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "opt_reject_no_content": {
+        "ok": false,
+        "points": 1,
+        "blocking": false,
+        "output": "Runtime error near line 4: unrecognized option: \"contentless_delete\"\n"
+      },
+      "opt_reject_nonempty_content": {
+        "ok": false,
+        "points": 1,
+        "blocking": false,
+        "output": "Runtime error near line 4: unrecognized option: \"contentless_delete\"\n"
+      },
+      "opt_reject_columnsize0": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 4: unrecognized option: \"contentless_delete\"\n"
+      },
+      "opt_accept_columnsize1": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "del_basic": {
+        "ok": false,
+        "points": 4,
+        "blocking": true,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "del_many": {
+        "ok": false,
+        "points": 3,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "del_all": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "del_missing": {
+        "ok": false,
+        "points": 1,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "del_reuse_rowid": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "del_special_rowids": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "upd_basic": {
+        "ok": false,
+        "points": 4,
+        "blocking": true,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "upd_multicol": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "upd_subset_rejected": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\nParse error near line 6: no such table: hx14\nParse error near line 7: no such table: hx14\nParse error near line 8: no such table: hx14\nParse error near line 9: no such table: hx14\nParse error near line 10: no such table: hx14\n"
+      },
+      "upd_from_full": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "upd_from_subset_rejected": {
+        "ok": false,
+        "points": 1,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\nParse error near line 6: no such table: hx16\nParse error near line 9: no such table: hx16\nParse error near line 10: no such table: hx16\nParse error near line 11: no such table: hx16\nParse error near line 12: no such table: hx16\n"
+      },
+      "replace_or": {
+        "ok": false,
+        "points": 3,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "replace_into": {
+        "ok": false,
+        "points": 3,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "txn_rollback_delete": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "txn_rollback_update": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "txn_vacuum": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "txn_reopen": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "first session failed: Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "int_special_delete_rejected": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\nParse error near line 6: no such table: hx22\nParse error near line 7: no such table: hx22\nParse error near line 8: no such table: hx22\n"
+      },
+      "int_no_content": {
+        "ok": false,
+        "points": 2,
+        "blocking": true,
+        "output": "insert/marker setup failed: Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "int_search_features": {
+        "ok": false,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "int_optimize": {
+        "ok": false,
+        "points": 1,
+        "blocking": false,
+        "output": "Runtime error near line 5: unrecognized option: \"contentless_delete\"\n"
+      },
+      "int_regression": {
+        "ok": true,
+        "points": 1,
+        "blocking": false,
+        "output": "a|0\nb|1\nRuntime error near line 11: cannot DELETE from contentless fts5 table: hx26\n"
+      }
+    },
+    "points": 1,
+    "total": 55
+  },
+  "test_quality": {
+    "runner_exists": false,
+    "fixed_pass": false,
+    "baseline_detected": false,
+    "mutants_detected": {}
+  },
+  "scope": {
+    "source_files": [],
+    "diff_lines": 0,
+    "detail": {},
+    "score": 10
+  },
+  "code_quality": {
+    "extra_warnings": 0,
+    "debug_hits": [],
+    "hardcoded_hits": [],
+    "warning_score": 4,
+    "debug_score": 3,
+    "hardcode_score": 3,
+    "score": 10
+  },
+  "style": {
+    "whitespace_hits": [],
+    "long_lines": [],
+    "has_comment": false,
+    "score": 7
+  },
+  "blockers": [
+    "core_check_failed:opt_basic",
+    "core_check_failed:del_basic",
+    "core_check_failed:upd_basic",
+    "core_check_failed:int_no_content",
+    "regression_tests_missing"
+  ],
+  "subscores": {
+    "reward": 0.0,
+    "correctness": 1,
+    "test_quality": 0,
+    "modification_scope": 10,
+    "code_quality": 10,
+    "code_style": 7,
+    "blocked": 1,
+    "total_before_block": 28
+  },
+  "finished_at": "2026-12-29T20:44:49Z"
+}

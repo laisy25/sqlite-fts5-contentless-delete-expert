@@ -1,0 +1,12 @@
+{
+  "reward": 0.0,
+  "correctness": 1,
+  "test_quality": 0,
+  "modification_scope": 10,
+  "code_quality": 10,
+  "code_style": 7,
+  "blocked": 1,
+  "total_before_block": 28
+}
+BLOCKERS: ['core_check_failed:opt_basic', 'core_check_failed:del_basic', 'core_check_failed:upd_basic', 'core_check_failed:int_no_content', 'regression_tests_missing']
+REPORT: /logs/verifier/report.json

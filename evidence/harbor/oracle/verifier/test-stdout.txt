@@ -1,0 +1,12 @@
+{
+  "reward": 1.0,
+  "correctness": 55,
+  "test_quality": 15,
+  "modification_scope": 10,
+  "code_quality": 10,
+  "code_style": 10,
+  "blocked": 0,
+  "total_before_block": 100
+}
+BLOCKERS: []
+REPORT: /logs/verifier/report.json

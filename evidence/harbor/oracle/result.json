@@ -1,0 +1,82 @@
+{
+    "schema_version": 1,
+    "id": "947c7745-6668-4b9a-a064-c97b5c0fa572",
+    "started_at": "2026-12-30T04:40:55.049337",
+    "updated_at": "2026-12-30T04:43:48.892347",
+    "finished_at": "2026-12-30T04:43:48.892347",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "blocked": 0.0,
+                        "code_quality": 10.0,
+                        "code_style": 10.0,
+                        "correctness": 55.0,
+                        "modification_scope": 10.0,
+                        "reward": 1.0,
+                        "test_quality": 15.0,
+                        "total_before_block": 100.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "task__uvqNcAK"
+                        ]
+                    },
+                    "correctness": {
+                        "55": [
+                            "task__uvqNcAK"
+                        ]
+                    },
+                    "test_quality": {
+                        "15": [
+                            "task__uvqNcAK"
+                        ]
+                    },
+                    "modification_scope": {
+                        "10": [
+                            "task__uvqNcAK"
+                        ]
+                    },
+                    "code_quality": {
+                        "10": [
+                            "task__uvqNcAK"
+                        ]
+                    },
+                    "code_style": {
+                        "10": [
+                            "task__uvqNcAK"
+                        ]
+                    },
+                    "blocked": {
+                        "0": [
+                            "task__uvqNcAK"
+                        ]
+                    },
+                    "total_before_block": {
+                        "100": [
+                            "task__uvqNcAK"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

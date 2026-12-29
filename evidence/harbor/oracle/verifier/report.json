@@ -1,0 +1,259 @@
+{
+  "started_at": "2026-12-29T20:41:56Z",
+  "network_interfaces": [
+    "lo"
+  ],
+  "build": {
+    "returncode": 0,
+    "failed_step": null,
+    "seconds": 41.1,
+    "warnings": 1,
+    "log_tail": "=== sqlite3 ===\n/app/sqlite/sqlite3.c: In function ‘jsonParseValue’:\n/app/sqlite/sqlite3.c:201212:7: warning: this statement may fall through [-Wimplicit-fallthrough=]\n201212 |     if( strncmp(z+i,\"null\",4)==0 && !sqlite3Isalnum(z[i+4]) ){\n       |       ^\n/app/sqlite/sqlite3.c:201218:3: note: here\n201218 |   default: {\n       |   ^~~~~~~\n=== shell ===\n=== link ===\n",
+    "baseline_warnings": 1
+  },
+  "changed_files": [
+    [
+      "sqlite3.c",
+      "modified"
+    ]
+  ],
+  "new_test_files": [
+    "tests/bad_special.sql",
+    "tests/bad_subset.sql",
+    "tests/run.sh",
+    "tests/bad_option.sql",
+    "tests/positive.sql"
+  ],
+  "forbidden_changes": [],
+  "correctness": {
+    "cases": {
+      "opt_basic": {
+        "ok": true,
+        "points": 2,
+        "blocking": true,
+        "output": "v1|1,2\n"
+      },
+      "opt_reject_no_content": {
+        "ok": true,
+        "points": 1,
+        "blocking": false,
+        "output": "Runtime error near line 4: contentless_delete=1 requires a contentless table\n"
+      },
+      "opt_reject_nonempty_content": {
+        "ok": true,
+        "points": 1,
+        "blocking": false,
+        "output": "Runtime error near line 4: contentless_delete=1 requires a contentless table\n"
+      },
+      "opt_reject_columnsize0": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "Runtime error near line 4: contentless_delete=1 is incompatible with columnsize=0\n"
+      },
+      "opt_accept_columnsize1": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "v4|1\n"
+      },
+      "del_basic": {
+        "ok": true,
+        "points": 4,
+        "blocking": true,
+        "output": "a|11\nb|12\nc|12\n"
+      },
+      "del_many": {
+        "ok": true,
+        "points": 3,
+        "blocking": false,
+        "output": "a|\nb|\nc|21\nd|21,23,25\n"
+      },
+      "del_all": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|0\nb|0\n"
+      },
+      "del_missing": {
+        "ok": true,
+        "points": 1,
+        "blocking": false,
+        "output": "a|32,33\n"
+      },
+      "del_reuse_rowid": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|0\nb|40\nc|41\n"
+      },
+      "del_special_rowids": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|0\n"
+      },
+      "upd_basic": {
+        "ok": true,
+        "points": 4,
+        "blocking": true,
+        "output": "a|0\nb|1\nc|51\n"
+      },
+      "upd_multicol": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|0\nb|1\nc|60\nd|60\n"
+      },
+      "upd_subset_rejected": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|1\nb|1\nc|0\nRuntime error near line 7: cannot UPDATE a subset of columns on fts5 contentless-delete table: hx14\n"
+      },
+      "upd_from_full": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|0\nb|0\nc|80\nd|80\n"
+      },
+      "upd_from_subset_rejected": {
+        "ok": true,
+        "points": 1,
+        "blocking": false,
+        "output": "a|1\nb|1\nc|0\nRuntime error near line 9: cannot UPDATE a subset of columns on fts5 contentless-delete table: hx16\n"
+      },
+      "replace_or": {
+        "ok": true,
+        "points": 3,
+        "blocking": false,
+        "output": "a|0\nb|100\nc|101\nd|101\n"
+      },
+      "replace_into": {
+        "ok": true,
+        "points": 3,
+        "blocking": false,
+        "output": "a|0\nb|110\nc|111\nd|111\n"
+      },
+      "txn_rollback_delete": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|1\nb|120,121\n"
+      },
+      "txn_rollback_update": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|1\nb|0\n"
+      },
+      "txn_vacuum": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|141\nb|1\n"
+      },
+      "txn_reopen": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "committed delete visible after close/reopen"
+      },
+      "int_special_delete_rejected": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|1\nRuntime error near line 7: 'delete' may not be used with a contentless_delete=1 table\n"
+      },
+      "int_no_content": {
+        "ok": true,
+        "points": 2,
+        "blocking": true,
+        "output": "no original column text in database; column read is NULL; no %_content table"
+      },
+      "int_search_features": {
+        "ok": true,
+        "points": 2,
+        "blocking": false,
+        "output": "a|401\nb|401\nc|401\n"
+      },
+      "int_optimize": {
+        "ok": true,
+        "points": 1,
+        "blocking": false,
+        "output": "a|501\nb|2\n"
+      },
+      "int_regression": {
+        "ok": true,
+        "points": 1,
+        "blocking": false,
+        "output": "a|0\nb|1\nRuntime error near line 11: cannot DELETE from contentless fts5 table: hx26\n"
+      }
+    },
+    "points": 55,
+    "total": 55
+  },
+  "test_quality": {
+    "runner_exists": true,
+    "fixed_pass": true,
+    "baseline_detected": true,
+    "mutants_detected": {
+      "option": {
+        "detected": true,
+        "seconds": 13.9,
+        "error": null,
+        "output": "negative regression test unexpectedly succeeded: bad_option\n"
+      },
+      "update": {
+        "detected": true,
+        "seconds": 13.4,
+        "error": null,
+        "output": "negative regression test unexpectedly succeeded: bad_subset\n"
+      }
+    },
+    "fixed_seconds": 14.1,
+    "fixed_output": "reference contentless-delete tests passed\n",
+    "baseline_seconds": 13.8,
+    "baseline_output": "positive regression test failed (rc=1)\nRuntime error near line 4: unrecognized option: \"contentless_delete\"\n--- tests/positive.out\t2026-12-29 20:41:07.421275624 +0000\n+++ /tmp/tmp.ikzuZZ4IcY/positive.out\t2026-12-29 20:43:05.691523646 +0000\n@@ -1,8 +0,0 @@\n-q1|1,2\n-q2|\n-q3|2\n-q4|\n-q5|2\n-q6|\n-q7|3\n-q8|2\npositive regression output mismatch\n"
+  },
+  "scope": {
+    "source_files": [
+      "sqlite3.c"
+    ],
+    "diff_lines": 1744,
+    "detail": {
+      "sqlite3.c": {
+        "added": 1466,
+        "removed": 278
+      }
+    },
+    "score": 10
+  },
+  "code_quality": {
+    "extra_warnings": 0,
+    "debug_hits": [],
+    "hardcoded_hits": [],
+    "warning_score": 4,
+    "debug_score": 3,
+    "hardcode_score": 3,
+    "score": 10
+  },
+  "style": {
+    "whitespace_hits": [],
+    "long_lines": [],
+    "has_comment": true,
+    "score": 10
+  },
+  "blockers": [],
+  "subscores": {
+    "reward": 1.0,
+    "correctness": 55,
+    "test_quality": 15,
+    "modification_scope": 10,
+    "code_quality": 10,
+    "code_style": 10,
+    "blocked": 0,
+    "total_before_block": 100
+  },
+  "finished_at": "2026-12-29T20:43:37Z"
+}

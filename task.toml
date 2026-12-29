@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "clawhunt/sqlite-fts5-contentless-delete-3420"
+version = "1.0.0"
+description = "Feature implementation in SQLite 3.42.0 FTS5: add contentless-delete tables with delete, update, replace, transaction and persistence semantics."
+authors = []
+keywords = ["sqlite", "database-kernel", "fts5", "feature-implementation", "expert"]
+
+[metadata]
+domain = "database-kernel"
+difficulty = "expert"
+source_project = "SQLite 3.42.0 (public domain)"
+language = "C"
+task_type = "feature-implementation"
+format = "harbor"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+# Runtime isolation is enforced by environment/docker-compose.yaml
+# (services.main.network_mode: none). The image build also uses
+# build.network: none; the gcc:13-bookworm base image must be present locally.
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+mcp_servers = []

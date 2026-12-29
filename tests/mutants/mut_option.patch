@@ -1,0 +1,11 @@
+--- a/sqlite3.c
++++ b/sqlite3.c
+@@ -228500,7 +228500,7 @@
+   /* We only allow contentless_delete=1 if the table is indeed contentless. */
+   if( rc==SQLITE_OK
+    && pRet->bContentlessDelete
+-   && pRet->eContent!=FTS5_CONTENT_NONE
++   && 0
+   ){
+     *pzErr = sqlite3_mprintf(
+         "contentless_delete=1 requires a contentless table"
